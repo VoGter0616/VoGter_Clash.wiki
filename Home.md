@@ -27,9 +27,11 @@
 
 ## 首页
 
+**注意！！！ 以下所有可复制粘贴的内容（除覆写模块和自定义规则外）均直接复制覆盖到配置里即可**
+
 ### 运行状态——覆写模块（openclah v0.47.081以上版本）
 
-**在openclash_custom_overwrite.sh文件内的exit 0上方粘贴并修改成所需机场节点域名解析DNS，没有或者不知道专属DNS，无视此条设置**
+**注意！！！ 在openclash_custom_overwrite.sh文件内的exit 0上方CONFIG_FILE="$1"的下方粘贴并修改成所需机场节点域名解析DNS，没有或者不知道专属DNS，无视此条设置**
 
 ```
     ruby_edit "$CONFIG_FILE" "['dns']['proxy-server-nameserver']" "['节点域名解析DNS1','节点域名解析DNS2']"
@@ -143,7 +145,7 @@ https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
 
 ### 常规设置
 
-- Github 地址修改：https://testingcf.jsdelivr.net/
+- Github 地址修改：https://testingcf.jsdelivr.net/  ##代理通后将此选项改为 禁用
 - 其他默认
 
 ### DNS设置
@@ -804,7 +806,7 @@ sniffer:
 - 仅代理命中规则流量✅
 - 自定义规则✅
 
-**rules:下填写**
+**注意！！！ 在（优先匹配）的rules:下行填写以下内容**
 
 ```
 # 1. NTP 端口强制直连（最高优先级）
