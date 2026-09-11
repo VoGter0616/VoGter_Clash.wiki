@@ -27,11 +27,13 @@
 
 ## 首页
 
-**注意！！！ 以下所有可复制粘贴的内容（除覆写模块和自定义规则外）均直接复制覆盖到配置里即可**
+> [!WARNING]
+> 以下所有可复制粘贴的内容（除覆写模块和自定义规则外）均直接复制覆盖到配置里即可
 
 ### 运行状态——覆写模块（openclah v0.47.081以上版本）
 
-**注意！！！ 在openclash_custom_overwrite.sh文件内的exit 0上方CONFIG_FILE="$1"的下方粘贴并修改成所需机场节点域名解析DNS，没有或者不知道专属DNS，无视此条设置**
+> [!WARNING]
+> 在openclash_custom_overwrite.sh文件内的exit 0上方CONFIG_FILE="$1"的下方粘贴并修改成所需机场节点域名解析DNS，没有或者不知道专属DNS，无视此条设置
 
 ```
     ruby_edit "$CONFIG_FILE" "['dns']['proxy-server-nameserver']" "['节点域名解析DNS1','节点域名解析DNS2']"
@@ -806,7 +808,8 @@ sniffer:
 - 仅代理命中规则流量✅
 - 自定义规则✅
 
-**注意！！！ 在（优先匹配）的rules:下行填写以下内容**
+> [!WARNING]
+> 在（优先匹配）的rules:下行填写以下内容
 
 ```
 # 1. NTP 端口强制直连（最高优先级）
@@ -857,11 +860,9 @@ sniffer:
 
 ### 订阅节点
 
-右上角 ＋ 号添加节点，类型根据你的机场提供的订阅进行设置（部分机场支持一键导入Shadowrocket），其他设置保持默认即可，过滤可以使用AI生成正则表达式来过滤不需要的节点（提示词：^(?!.*(xxxx|xxxx)).*$，在小火箭的过滤正则中，填入以下代码：）就可以自动生成正则表达式，复制到已添加节点的过滤里即可生效。
+右上角 ＋ 号添加节点，类型根据你的机场提供的订阅进行设置（部分机场支持一键导入Shadowrocket），其他设置保持默认即可，过滤可以使用正则表达式来过滤不需要的节点（提示词：^(?!.*(xxxx|xxxx)).*$，在小火箭的过滤正则中填入替换xxxx为你需要过滤的节点关键词）。
 
 ### 全局路由：配置
-
-开启代理并从上往下滑动屏幕进入代理分组页面，选择自己分流规则所需要使用的代理
 
 ## 配置
 
@@ -872,12 +873,15 @@ sniffer:
 **配置文件地址：**
 
 ```
-https://raw.githubusercontent.com/VoGter0616/VoGter_Clash/refs/heads/main/Shadowrocket_basic.conf
+https://raw.githubusercontent.com/VoGter0616/VoGter_Clash/main/cfg/Shadowrocket_basic.conf
 ```
 
 复制粘贴后点击下载，等待下载完成即可。Raw地址需要代理才可以正常访问GitHub下载，如果没有代理的条件可以把上述地址转换成国内CDN的地址即可，复制上述地址给AI生成（提示词：转换成testingcf.jsdelivr.net/加速连接）生成的新连接复制粘贴并下载即可使用
 
-### 使用配置
+> [!WARNING]
+> 如果需要使用特定DNS解析域名，在配置——本地文件里选择Shadowrocket_basic.conf长按选择编辑纯文本。翻阅至最低部的Host进行修改，如果无特殊需求，无视此操作
+
+### 使用配置（仅iPhone设置，Mac默认即可）
 
 1. 长按本地文件下载好的Shadowrocket_basic.conf，点击使用配置
 2. 点击Shadowrocket_basic.conf右侧ⓘ进入配置文件，依次点击HTTPS解密-打开HTTPS解密-证书授权-证书-生成新的CA证书-安装证书-允许-点击右上角的√来保存。
@@ -923,6 +927,8 @@ https://raw.githubusercontent.com/VoGter0616/VoGter_Clash/refs/heads/main/Shadow
 > https://github.com/MetaCubeX/meta-rules-dat/tree/master?tab=readme-ov-file
 >
 > https://github.com/ACL4SSR/ACL4SSR/tree/master/Clash/config
+>
+> https://github.com/JohnnySun/geoip
 >
 > 感谢以上大佬的代码开源，如有侵权告知删
 > 
