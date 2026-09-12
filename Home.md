@@ -4,8 +4,6 @@
 
 </div>
 
-</p>
-
 ---
 
 ## 📂 目录结构
@@ -27,8 +25,6 @@
 <summary><b>📄 点击展开 / 折叠查看：OpenClash 设置指南</b></summary>
 
 <br>
-
-<!-- OPENCLASH_START -->
 
 # OpenClash 使用设置
 
@@ -863,16 +859,12 @@
 4. **规则设置**：按需启用“仅代理命中规则流量”，填写自定义规则。
 5. **配置订阅**：填写订阅地址、User-Agent、订阅转换模板与模板地址。
 
-<!-- OPENCLASH_END -->
-
 </details>
 
 <details>
 <summary><b>📄 点击展开 / 折叠查看：Shadowrocket 设置指南</b></summary>
 
 <br>
-
-<!-- SHADOWROCKET_START -->
 
 # Shadowrocket 使用设置
 
@@ -1070,16 +1062,12 @@ Shadowrocket TUN 接口只能处理 TCP 协议。使用此选项可以绕过指�
 4. **数据**：查看日志，确认分流与 DNS 是否符合预期。
 5. **常见问题**：遇到 DNS 泄漏或测速异常时查阅。
 
-<!-- SHADOWROCKET_END -->
-
 </details>
 
 <details>
 <summary><b>📄 点击展开 / 折叠查看：Surge 设置指南</b></summary>
 
 <br>
-
-<!-- SURGE_START -->
 
 # Surge 使用设置
 
@@ -1218,8 +1206,6 @@ Shadowrocket TUN 接口只能处理 TCP 协议。使用此选项可以绕过指�
 3. **Host 修改**：按需配置 AnyTLS 节点专用 DNS。
 4. **Proxy Group 修改**：替换 `policy-path` 为真实订阅链接，按需调整 `policy-regex-filter`。
 5. **使用说明**：出站模式设为“规则判定”，在我的节点里重新测速。
-
-<!-- SURGE_END -->
 
 </details>
 
