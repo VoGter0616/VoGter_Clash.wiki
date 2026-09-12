@@ -10,15 +10,14 @@
 
 | 目录 / 文件 | 描述 |
 | :--- | :--- |
-| [/.github](./.github) | 自动化脚本及工具。 |
-| [/rule](./rule) | 规则集。 |
-| [Clash_IPLC_VIP.ini](./cfg/Clash_IPLC_VIP.ini) | OpenClash 自定义转换文件，机场 IPLC.app 专用。 |
-| [Clash_custom.ini](./cfg/Clash_custom.ini) | OpenClash 自定义转换文件。 |
-| [Clash_test.ini](./cfg/Clash_test.ini) | OpenClash 转换前测试文件。 |
-| [Clash_Verge.ini](./cfg/Clash_Verge.ini) | Clash Verge 自定义转换文件。 |
-| [Shadowrocket_basic.conf](./cfg/Shadowrocket_basic.conf) | Shadowrocket 自定义配置文件。 |
-| [Surge_basic.conf](./cfg/Surge_basic.conf) | Surge 自定义配置文件。 |
-
+| `/.github` | 自动化脚本及工具。 |
+| `/rule` | 规则集。 |
+| `Clash_IPLC_VIP.ini` | OpenClash 自定义转换文件，机场 IPLC.app 专用。 |
+| `Clash_custom.ini` | OpenClash 自定义转换文件。 |
+| `Clash_test.ini` | OpenClash 转换前测试文件。 |
+| `Clash_Verge.ini` | Clash Verge 自定义转换文件。 |
+| `Shadowrocket_basic.conf` | Shadowrocket 自定义配置文件。 |
+| `Surge_basic.conf` | Surge 自定义配置文件。 |
 ---
 
 <details>
