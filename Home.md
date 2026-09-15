@@ -35,8 +35,14 @@
 > 本文档面向 OpenWrt / iStoreOS / ImmortalWrt 上的 OpenClash，涵盖覆写模块、模式设置、DNS、GEO 数据库、覆写设置、规则设置与订阅配置。
 > 首次使用建议按“首页 → 插件设置 → 覆写设置 → 规则设置 → 配置订阅”的顺序阅读。
 
+> [!WARNING]
+> Clash订阅转换服务地址的公共后端暂不支持AnyTLS等新协议节点的转换
+>
+> 如使用自定义规则模板需要转换订阅服务需自行部署asdlokj1qpi23/subconverter后端进行转换使用
+
 > [!TIP]
 > 以下所有可复制粘贴的内容（除覆写模块和自定义规则外）均直接复制覆盖到配置里即可。
+
 
 ---
 
@@ -45,9 +51,17 @@
 ### 1.1 运行状态 —— 覆写模块（OpenClash v0.47.081 以上版本）
 
 > [!TIP]
-> 在 `openclash_custom_overwrite.sh` 文件内的 `exit 0` 上方、`CONFIG_FILE="$1"` 的下方粘贴并修改成所需机场节点域名解析 DNS。没有或者不知道专属 DNS，无视此条设置。
+> 在 `openclash_custom_overwrite.sh` 文件内的 `exit 0` 上方、`CONFIG_FILE="$1"` 的下方粘贴并修改成所需机场节点域名解析 DNS（用来解析AnyTLS协议节点）。没有或者不知道专属 DNS，无视此条设置。
 
-    ruby_edit "$CONFIG_FILE" "['dns']['proxy-server-nameserver']" "['节点域名解析DNS1','节点域名解析DNS2']"
+    ruby_edit "$CONFIG_FILE" "['dns']['proxy-server-nameserver']" "[' DoH1',' DoH2']"
+
+### 1.2 示例
+
+    openclash_custom_overwrite.sh
+    CONFIG_FILE="$1"
+
+    ruby_edit "$CONFIG_FILE" "['dns']['proxy-server-nameserver']" "['https://abc.xxx.com/dns1_query','https://abc.xxx.com/dns2_query']"
+    exit 0
 
 ---
 
@@ -69,7 +83,7 @@
 - 实验性：绕过指定区域 IP：**绕过中国大陆**
 - 其他默认
 
-**绕过指定区域 IPv4 黑名单里添加：**
+**绕过指定区域 IPv4 黑名单里覆盖添加：**
 
     services.googleapis.cn
     googleapis.cn
@@ -98,7 +112,10 @@
 
 ### 2.7 IPv6 设置
 
-**默认关闭。** 如果使用按照以下设置，且必须保证节点支持 IPv6 和路由 IPv6 的设置正确。如果节点不支持 IPv6 还需要使用，设置好路由的 IPv6 后开启“允许 IPv6 类型 DNS 解析”。
+> [!TIP]
+> 默认关闭
+> 
+> 如果使用按照以下设置，且必须保证节点支持 IPv6 和路由 IPv6 的设置正确。如果节点不支持 IPv6 还需要使用，设置好路由的 IPv6 后仅开启“允许 IPv6 类型 DNS 解析”。
 
 - IPv6 流量代理 ✅
 - IPv6 代理模式：**Mix 混合模式**
@@ -164,7 +181,7 @@
 - Fake-IP 持久化 ✅
 - Fallback-Filter ✅
 
-**Fallback-Filter 配置：**
+**Fallback-Filter 配置（覆盖原有配置）：**
 
     fallback-filter:
       geoip: true
@@ -461,7 +478,7 @@
 - Fake-IP-Filter ✅
 - Fake-IP-Filter-Mode：**黑名单模式**
 
-**Fake-IP-Filter 配置：**
+**Fake-IP-Filter 配置（覆盖原有配置）：**
 
     *.somethingstranges.com
     *.lan
@@ -714,7 +731,7 @@
 - 探测（嗅探）纯 IP 连接 ✅
 - 自定义流量探测（嗅探）设置 ✅
 
-**嗅探配置：**
+**嗅探配置（覆盖原有配置）：**
 
     # 嗅探域名 可选配置
     sniffer:
@@ -846,7 +863,7 @@
 | 订阅地址 | （自定义） |
 | User-Agent | `clash.meta/1.19.20` |
 | 在线订阅转换 | ✅ |
-| 订阅转换服务地址 | 自己的后端（版本 0.9.9）或者 `api.asailor.org` 尝试转换 |
+| 订阅转换服务地址 | 自己的后端（版本 0.9.9）（注！公用后端暂不支持AnyTLS协议转换，建议自己搭建asdlokj1qpi23/subconverter后端使用） |
 | 订阅转换模板 | 自定义模板 |
 | 自定义模板地址 | `https://cdn.jsdelivr.net/gh/VoGter0616/VoGter_Clash@main/cfg/Clash_custom.ini` |
 | 跳过证书验证 | 启用 |
@@ -1148,17 +1165,9 @@ Shadowrocket TUN 接口只能处理 TCP 协议。使用此选项可以绕过指�
     # > 将 your-domain.com 替换为节点实际域名，DoH 替换为机场要求的专用 DNS，可通过逗号符号分隔多个DNS使用
     # *.your-domain.com = server:DoH1,DoH2
 
-### 3.2 AnyTLS 节点专用 DNS 获取方式
+1. 按照通配符的书写方式，把机场 AnyTLS 协议节点的域名和 DNS 按照上述格式进行复制粘贴并修改。
 
-1. 直接拉取订阅机场的 Surge 订阅链接内的 Host 数据。
-2. 将机场 / Surge 订阅链接复制到浏览器，自动下载生成 `.conf` 文件。
-3. 使用文本编辑器打开该文件（注意不要双击打开，右键选择打开方式）。
-4. 在 `[Host]` 里找到该机场节点的域名以及后方的 DNS。
-5. 按照通配符的书写方式，把机场 AnyTLS 协议节点的域名和 DNS 按照上述格式进行复制粘贴并修改。
-
-> 注意每个域名搭配一个 DNS。
-
-### 3.3 示例
+### 3.2 示例
 
     [Host]
     # > AnyTLS 节点专用 DNS（按需取消注释，并替换域名与 DNS IP）
